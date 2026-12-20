@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Academic literature review paper extraction, version 1",
+  "type": "object",
+  "required": [
+    "paper_id", "source_sha256", "status", "sections_read", "objective", "methods",
+    "context", "quality", "limitations", "unavailable", "domain_details", "evidence"
+  ],
+  "properties": {
+    "paper_id": {"type": "string", "pattern": "^P[0-9]{4,}$"},
+    "source_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {"enum": ["complete", "limited"]},
+    "sections_read": {"$ref": "#/$defs/strings"},
+    "objective": {"$ref": "#/$defs/nullableText"},
+    "methods": {"$ref": "#/$defs/nullableText"},
+    "context": {"$ref": "#/$defs/nullableText"},
+    "quality": {"$ref": "#/$defs/nullableText"},
+    "limitations": {"$ref": "#/$defs/strings"},
+    "unavailable": {"$ref": "#/$defs/strings"},
+    "domain_details": {"type": "object"},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+  },
+  "if": {"properties": {"status": {"const": "limited"}}},
+  "then": {"properties": {"limitations": {"minItems": 1}}},
+  "else": {
+    "properties": {
+      "sections_read": {"minItems": 1},
+      "evidence": {"minItems": 1}
+    }
+  },
+  "$defs": {
+    "nullableText": {"type": ["string", "null"], "minLength": 1},
+    "strings": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "evidence": {
+      "type": "object",
+      "required": ["id", "kind", "statement", "locator"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^E[0-9]{4,}$"},
+        "kind": {"enum": ["reported_finding", "author_interpretation", "reviewer_interpretation", "method"]},
+        "statement": {"type": "string", "minLength": 1},
+        "locator": {"$ref": "#/$defs/locator"}
+      }
+    },
+    "locator": {
+      "type": "object",
+      "required": ["page_start", "page_end", "section", "element", "abstract_only"],
+      "properties": {
+        "page_start": {"type": ["integer", "null"], "minimum": 1},
+        "page_end": {"type": ["integer", "null"], "minimum": 1},
+        "section": {"$ref": "#/$defs/nullableText"},
+        "element": {"$ref": "#/$defs/nullableText"},
+        "abstract_only": {"type": "boolean"}
+      },
+      "if": {"properties": {"abstract_only": {"const": true}}},
+      "then": {
+        "properties": {
+          "page_start": {"type": "null"},
+          "page_end": {"type": "null"},
+          "section": {"const": "Abstract"}
+        }
+      },
+      "else": {
+        "properties": {
+          "page_start": {"type": "integer"},
+          "page_end": {"type": "integer"}
+        }
+      }
+    }
+  }
+}

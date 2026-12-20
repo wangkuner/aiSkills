@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Literature Review"
+  short_description: "Discover and synthesize traceable academic evidence"
+  default_prompt: "Use $academic-literature-review to review a topic from relevant publications or a local PDF corpus, preserve research records, and produce a comprehensive Word review."
