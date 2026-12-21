@@ -34,7 +34,7 @@ review-folder/
 | coverage_and_stopping | string, planned coverage/stopping criterion and later actual stopping condition or limits |
 | document | workspace-relative DOCX filename |
 
-Document changes to scope, restrictions or criteria in a `revisions` array with date and explanation. Set actual stopping condition before completing the review. Respect external-search restrictions throughout, including metadata, citation chasing, and gap checks.
+Document changes to scope, restrictions or criteria in a `revisions` array with date and explanation. For a substantial review, keep a compact `coverage_by_theme` array: for each theme, record the question or method family, anchor and evidence paper IDs, follow-up search IDs when applicable, and any remaining gaps or access limitations. It may include excluded paper IDs as bibliographic leads, not as evidence. Older records need not be migrated solely to add this field. Set actual stopping condition before completing the review. Respect external-search restrictions throughout, including metadata, citation chasing, and gap checks.
 
 ## Search history
 
